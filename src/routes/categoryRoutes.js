@@ -1,5 +1,9 @@
 import { Router } from 'express';
+import { getCategories } from '../controllers/categories/getCategories.js';
 
-const categoriesRouter = Router();
+const router = Router();
 
-export default categoriesRouter;
+// GET /api/categories
+router.get('/', getCategories);
+
+export default router;
