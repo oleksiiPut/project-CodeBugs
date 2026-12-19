@@ -10,15 +10,12 @@ const userSchema = new Schema(
     },
     email: {
       type: String,
-      required: true,
-      unique: true,
       trim: true,
       lowercase: true,
       maxlength: 64,
     },
     password: {
       type: String,
-      required: true,
     },
     avatarUrl: {
       type: String,
@@ -29,7 +26,7 @@ const userSchema = new Schema(
       type: Number,
       default: 0,
     },
-    
+
     savedArticles: [
       {
         type: Schema.Types.ObjectId,
@@ -41,6 +38,11 @@ const userSchema = new Schema(
     timestamps: true,
     versionKey: false,
   },
+);
+
+userSchema.index(
+  { email: 1 },
+  { unique: true, partialFilterExpression: { email: { $type: 'string' } } },
 );
 
 userSchema.methods.toJSON = function () {
