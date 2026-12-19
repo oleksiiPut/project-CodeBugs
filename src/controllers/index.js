@@ -1,13 +1,12 @@
 import { registerUser } from './auth/registerUser.js';
-import { loginUser } from './auth/loginUse.js';
+import { loginUser } from './auth/loginUser.js';
 import { logoutUser } from './auth/logoutUser.js';
 import { refreshUserSession, requestResetEmail, resetPassword } from './auth/refreshUserSession.js';
 
-import { getArticles } from './articles/getAllArticles.js';
+import { getAllArticles } from './articles/getAllArticles.js';
 import { createArticle } from './articles/createArticle.js';
 import { getArticleById } from './articles/getArticleById.js';
-import { getPopularArticles } from './articles/getPopularArticles.js';
-import { getReccomendedArticles } from './articles/getReccomendedArticles.js';
+import { getRecommendedArticles } from './articles/getReccomendedArticles.js';
 
 import { getAllUsers } from './users/getAllUsers.js';
 import { getCurrentUser } from './users/getCurrentUser.js';
@@ -28,11 +27,10 @@ export const auth = {
 };
 
 export const articles = {
-  getArticles,
+  getAllArticles,
   createArticle,
   getArticleById,
-  getPopularArticles,
-  getReccomendedArticles,
+  getRecommendedArticles,
 };
 
 export const users = {
