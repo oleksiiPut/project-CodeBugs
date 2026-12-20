@@ -1,14 +1,10 @@
-import { Router } from "express";
+import { Router } from 'express';
 import { celebrate } from 'celebrate';
-import { getArticles} from "../controllers/articles/getAllArticles.js";
-import { getArticlesSchema } from "../validations/articlesValidation.js";
+import { getAllArticles } from '../controllers/articles/getAllArticles.js';
+import { getArticlesSchema } from '../validations/articlesValidation.js';
 
-const router = Router();
+const articlesRouter = Router();
 
-//router.use('/articles', authenticate);
+articlesRouter.get('/', celebrate(getArticlesSchema), getAllArticles);
 
-router.get('/',
-  celebrate(getArticlesSchema),
-    getArticles);
-
-   export default router;
+export default articlesRouter;

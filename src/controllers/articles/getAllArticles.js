@@ -1,6 +1,6 @@
 import { ArticleModel } from "../../models/article.js";
 
-export const getArticles = async (req, res) => {
+export const getAllArticles = async (req, res) => {
 
   const { page=1, perPage=8 , category, type } = req.query;
 
@@ -27,7 +27,7 @@ export const getArticles = async (req, res) => {
       .sort(sortOptions)
       .skip(skip)
       .limit(limit)
-      .populate('ownerId', 'name avatarUrl')// !!!треба перевірити назви в моделі User
+      .populate('ownerId', 'name avatarUrl')
     .populate('category', 'name slug'),
   ]);
 
