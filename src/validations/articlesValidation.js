@@ -8,3 +8,9 @@ export const getArticlesSchema = {
     type: Joi.string().valid('popular').optional(),
   }),
 };
+
+export const articleIdSchema = {
+  [Segments.PARAMS]: Joi.object({
+    articleId: Joi.string().hex().length(24).required(),
+  }),
+};
