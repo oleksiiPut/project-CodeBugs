@@ -1,4 +1,5 @@
 import createHttpError from 'http-errors';
+import { isObjectIdOrHexString } from 'mongoose';
 import { SessionModel } from '../models/session.js';
 import { UserModel } from '../models/user.js';
 
@@ -6,8 +7,8 @@ export const authenticate = async (req, res, next) => {
   const { sessionId, accessToken } = req.cookies;
 
   //  Перевіряємо наявність кукі
-  if (!sessionId || !accessToken) {
-    throw createHttpError(401, 'Missing session credentials');
+  if (!sessionId || !accessToken || !isObjectIdOrHexString(sessionId)) {
+    throw createHttpError(401, 'Invalid session credentials');
   }
 
   // Якщо все ок, шукаємо сесію
