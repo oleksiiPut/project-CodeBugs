@@ -8,10 +8,6 @@ export const getRecommendedArticles = async (req, res) => {
     category
   } = req.query;
 
-  if(!category) {
-    return res.status(400).json({ message: 'Category is required'});
-  }
-
   const skip = (page -1) * perPage;
   const limit = perPage;
 
