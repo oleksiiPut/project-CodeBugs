@@ -30,7 +30,7 @@ const userSchema = new Schema(
     savedArticles: [
       {
         type: Schema.Types.ObjectId,
-        ref: 'article',
+        ref: 'Article',
       },
     ],
   },
@@ -51,4 +51,4 @@ userSchema.methods.toJSON = function () {
   return obj;
 };
 
-export const UserModel = model('user', userSchema);
+export const UserModel = model('User', userSchema);
