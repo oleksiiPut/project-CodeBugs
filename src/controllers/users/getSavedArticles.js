@@ -5,7 +5,7 @@ export const getSavedArticles = async (req, res) => {
   const perPage = Number(req.query.perPage) || 6;
   const skip = (page - 1) * perPage;
   const filter = { _id: { $in: req.user.savedArticles } };
-  const [totalItems, articles] = await Promise.all([
+  const [totalArticles, articles] = await Promise.all([
     ArticleModel.countDocuments(filter),
     ArticleModel.find(filter)
       .skip(skip)
@@ -13,7 +13,7 @@ export const getSavedArticles = async (req, res) => {
       .populate('category', 'name')
       .populate('ownerId', 'name avatarUrl'),
   ]);
-  const totalPages = Math.ceil(totalItems / perPage);
-  res.status(200).json({ page, perPage, totalItems, totalPages, articles });
+  const totalPages = Math.ceil(totalArticles / perPage);
+  res.status(200).json({ page, perPage, totalArticles, totalPages, articles });
 
 };
