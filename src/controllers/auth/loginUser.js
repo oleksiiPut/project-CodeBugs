@@ -7,14 +7,21 @@ import { createSession, setSessionCookies } from '../../services/auth.js';
 export const loginUser = async (req, res) => {
   const { email, password } = req.body;
 
-  // Перевіряємо чи користувач з такою поштою існує
-  const user = await UserModel.findOne({ email });
+  // Перетворюємо email на малі літери
+  const normalizedEmail = email.toLowerCase();
+
+  // Перевіряємо, чи користувач з такою поштою існує
+  const user = await UserModel.findOne({
+    email: normalizedEmail,
+  });
+
   if (!user) {
     throw createHttpError(401, 'Invalid credentials');
   }
 
-  // Порівнюємо хеші паролів(перевіряє чи вірний пароль.)
+  // Порівнюємо хеш пароля з паролем, який ввів користувач
   const isValidPassword = await bcrypt.compare(password, user.password);
+
   if (!isValidPassword) {
     throw createHttpError(401, 'Invalid credentials');
   }
@@ -25,7 +32,9 @@ export const loginUser = async (req, res) => {
   // Створюємо нову сесію
   const newSession = await createSession(user._id);
 
-  //Викликаємо, передаємо об'єкт відповіді та сесію
+  // Встановлюємо cookies
   setSessionCookies(res, newSession);
+
+  // Повертаємо дані користувача
   res.status(200).json(user);
 };

@@ -10,7 +10,7 @@ import { removeArticle } from '../controllers/users/removeArticle.js';
 const usersRouter = Router();
 
 // Отримання поточного користувача
-usersRouter.get('/current', authenticate, getCurrentUser);
+usersRouter.get('/me', authenticate, getCurrentUser);
 
 // Отримання власних статей
 usersRouter.get('/my-articles', authenticate, getCurrentUserArticles);
