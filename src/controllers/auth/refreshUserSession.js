@@ -1,6 +1,6 @@
 // src/controllers/auth/refreshUserSession.js
 import crypto from 'node:crypto';
-import { Session } from '../../models/session.js';
+import { SessionModel } from '../../models/session.js';
 
 const ACCESS_TTL_MS = 15 * 60 * 1000;
 const REFRESH_TTL_MS = 30 * 24 * 60 * 60 * 1000;
@@ -33,14 +33,14 @@ export const refreshUserSession = async (req, res, next) => {
       return res.status(401).json({ message: 'Missing session cookies' });
     }
 
-    const session = await Session.findById(sessionId);
+    const session = await SessionModel.findById(sessionId);
     if (!session || session.refreshToken !== refreshToken) {
       clearSessionCookies(res);
       return res.status(401).json({ message: 'Invalid or expired session' });
     }
 
     if (new Date(session.refreshTokenValidUntil) <= new Date()) {
-      await Session.findByIdAndDelete(sessionId);
+      await SessionModel.findByIdAndDelete(sessionId);
       clearSessionCookies(res);
       return res.status(401).json({ message: 'Refresh token expired' });
     }

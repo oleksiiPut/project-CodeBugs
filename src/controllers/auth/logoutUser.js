@@ -1,5 +1,5 @@
 // src/controllers/auth/logoutUser.js
-import { Session } from '../../models/session.js';
+import { SessionModel } from '../../models/session.js';
 
 const cookieClearOptions = {
   httpOnly: true,
@@ -12,7 +12,7 @@ export const logoutUser = async (req, res, next) => {
     const { sessionId } = req.cookies ?? {};
 
     if (sessionId) {
-      await Session.findByIdAndDelete(sessionId);
+      await SessionModel.findByIdAndDelete(sessionId);
     }
 
     res.clearCookie('accessToken', cookieClearOptions);
