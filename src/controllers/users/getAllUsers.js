@@ -18,18 +18,12 @@ export const getAllUsers = async (req, res, next) => {
 
     const totalPages = Math.ceil(totalUsers / perPage);
 
-    res.status(200).json({
-      status: 200,
-      message: 'Users fetched successfully',
-      data: {
-        users,
-        pagination: {
-          page,
-          perPage,
-          totalUsers,
-          totalPages,
-        },
-      },
+   res.status(200).json({
+    page,
+    perPage,
+    totalUsers,
+    totalPages,
+    users,
     });
   } catch (error) {
     next(error);
