@@ -1,5 +1,4 @@
 import { Schema, model } from 'mongoose';
-
 import './user.js';
 import './category.js';
 
@@ -8,39 +7,39 @@ const articleSchema = new Schema({
     img: {
         type: String,
         default: "",
-  },
-  title: {
-    type: String,
-    required: true,
-    trim: true,
-  },
-  article : {
-    type: String,
-    required: true,
-  },
-  category: {
-    type: Schema.Types.ObjectId,
-    ref: 'Category',
-    required: true,
+    },
+    title: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    article : {
+      type: String,
+      required: true,
+    },
+    category: {
+      type: Schema.Types.ObjectId,
+      ref: 'Category',
+      required: true,
     },
     rate: {
-     type: Number,
-     default: 0,
-  },
-  ownerId: {
-    type: Schema.Types.ObjectId,
-    ref: 'User',
-    required: true,
+       type: Number,
+       default: 0,
+    },
+    ownerId: {
+      type: Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
     },
     date: {
-        type: String,
-        default: () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Kyiv' }),
+      type: String,
+      default: () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Kyiv' }),
+    },
   },
-},
-    {
-        timestamps: true,
+  {
+    timestamps: true,
     versionKey: false,
- },
+  },
 );
 
 
