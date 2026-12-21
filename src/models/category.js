@@ -15,7 +15,8 @@ const categorySchema = new Schema(
   },
   {
     versionKey: false,
-  }
+    timestamps: true,
+  },
 );
 
 export const CategoryModel = model('Category', categorySchema);

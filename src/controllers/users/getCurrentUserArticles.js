@@ -1,3 +1,40 @@
-export const getCurrentUserArticles = (req, res) => {
-  res.json('Get current user articles OK');
+import createHttpError from 'http-errors';
+import { ArticleModel } from '../../models/article.js';
+
+export const getCurrentUserArticles = async (req, res, next) => {
+  try {
+    const userId = req.user?._id ?? req.user?.id;
+    if (!userId) {
+      throw createHttpError(401, 'Unauthorized');
+    }
+
+    const page = Number(req.query.page) || 1;
+    const perPage = Number(req.query.perPage) || 6;
+    const skip = (page - 1) * perPage;
+
+    const filter = { ownerId: userId };
+
+    const [articles, totalArticles] = await Promise.all([
+      ArticleModel.find(filter)
+        .populate('category', 'name')
+        .populate('ownerId', 'name avatarUrl')
+        .sort({ date: -1 })
+        .skip(skip)
+        .limit(perPage)
+        .lean(),
+      ArticleModel.countDocuments(filter),
+    ]);
+
+    const totalPages = Math.ceil(totalArticles / perPage);
+
+    res.status(200).json({
+        page,
+        perPage,
+        totalArticles,
+        totalPages,
+        articles,
+    });
+  } catch (error) {
+    next(error);
+  }
 };

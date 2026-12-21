@@ -3,7 +3,13 @@ import { celebrate } from 'celebrate';
 import { authenticate } from '../middleware/authenticate.js';
 import { getCurrentUser } from '../controllers/users/getCurrentUser.js';
 import { getSavedArticles } from '../controllers/users/getSavedArticles.js';
-import { getSavedArticlesSchema } from '../validations/userValidation.js';
+import { getCurrentUserArticles } from '../controllers/users/getCurrentUserArticles.js';
+import { getAllUsers } from '../controllers/users/getAllUsers.js';
+import {
+  getSavedArticlesSchema,
+  getCurrentUserArticlesSchema,
+  getAllUsersSchema,
+} from '../validations/userValidation.js';
 
 const usersRouter = Router();
 
@@ -15,5 +21,14 @@ usersRouter.get(
   celebrate(getSavedArticlesSchema),
   getSavedArticles,
 );
+
+usersRouter.get(
+  '/me/articles',
+  authenticate,
+  celebrate(getCurrentUserArticlesSchema),
+  getCurrentUserArticles,
+);
+
+usersRouter.get('/', celebrate(getAllUsersSchema), getAllUsers);
 
 export default usersRouter;
