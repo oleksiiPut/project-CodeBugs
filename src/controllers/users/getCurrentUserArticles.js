@@ -28,17 +28,11 @@ export const getCurrentUserArticles = async (req, res, next) => {
     const totalPages = Math.ceil(totalArticles / perPage);
 
     res.status(200).json({
-      status: 200,
-      message: 'Current user articles fetched successfully',
-      data: {
+        page,
+        perPage,
+        totalArticles,
+        totalPages,
         articles,
-        pagination: {
-          page,
-          perPage,
-          totalArticles,
-          totalPages,
-        },
-      },
     });
   } catch (error) {
     next(error);
