@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { celebrate } from 'celebrate';
 import { getAllArticles } from '../controllers/articles/getAllArticles.js';
-import { getRecommendedArticles } from '../controllers/articles/getAllArticles.js';
+import { getRecommendedArticles } from '../controllers/articles/getRecommendedArticles.js';
 import { getArticleById } from '../controllers/articles/getArticleById.js';
 import {
   getArticlesSchema,
