@@ -15,23 +15,29 @@ export const createSession = async (userId) => {
   });
 };
 
-export const setSessionCookies = (res, session) => {
-  const options = {
-    httpOnly: true,
-    secure: true,
-    sameSite: 'none',
-  };
+const cookieOptions = {
+  httpOnly: true,
+  secure: true,
+  sameSite: 'none',
+};
 
+export const clearSessionCookies = (res) => {
+  res.clearCookie('accessToken', cookieOptions);
+  res.clearCookie('refreshToken', cookieOptions);
+  res.clearCookie('sessionId', cookieOptions);
+};
+
+export const setSessionCookies = (res, session) => {
   res.cookie('accessToken', session.accessToken, {
-    ...options,
+    ...cookieOptions,
     maxAge: FIFTEEN_MINUTES,
   });
   res.cookie('refreshToken', session.refreshToken, {
-    ...options,
+    ...cookieOptions,
     maxAge: THIRTY_DAYS,
   });
   res.cookie('sessionId', session._id.toString(), {
-    ...options,
+    ...cookieOptions,
     maxAge: THIRTY_DAYS,
   });
 };
