@@ -8,17 +8,16 @@ export const getCurrentUserArticles = async (req, res, next) => {
       throw createHttpError(401, 'Unauthorized');
     }
 
-    const page = Math.max(Number.parseInt(req.query.page, 10) || 1, 1);
-    const limit = Math.min(
-      Math.max(Number.parseInt(req.query.limit, 10) || 10, 1),
-      50,
-    );
+    const page = Number(req.query.page) || 1;
+    const limit = Math.min(Math.max(Number(req.query.limit) || 10, 1), 50);
     const skip = (page - 1) * limit;
 
     const filter = { ownerId: userId };
 
-    const [articles, totalItems] = await Promise.all([
+    const [articles, totalArticles] = await Promise.all([
       ArticleModel.find(filter)
+        .populate('category', 'name')
+        .populate('ownerId', 'name avatarUrl')
         .sort({ date: -1 })
         .skip(skip)
         .limit(limit)
@@ -26,7 +25,7 @@ export const getCurrentUserArticles = async (req, res, next) => {
       ArticleModel.countDocuments(filter),
     ]);
 
-    const totalPages = Math.max(Math.ceil(totalItems / limit), 1);
+    const totalPages = Math.max(Math.ceil(totalArticles / limit), 1);
 
     res.status(200).json({
       status: 200,
@@ -36,7 +35,7 @@ export const getCurrentUserArticles = async (req, res, next) => {
         pagination: {
           page,
           limit,
-          totalItems,
+          totalArticles,
           totalPages,
         },
       },
