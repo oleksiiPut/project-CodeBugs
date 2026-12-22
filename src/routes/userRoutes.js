@@ -5,10 +5,12 @@ import { getCurrentUser } from '../controllers/users/getCurrentUser.js';
 import { getSavedArticles } from '../controllers/users/getSavedArticles.js';
 import { getCurrentUserArticles } from '../controllers/users/getCurrentUserArticles.js';
 import { getAllUsers } from '../controllers/users/getAllUsers.js';
+import { getUserById } from '../controllers/users/getUserById.js';
 import {
   getSavedArticlesSchema,
   getCurrentUserArticlesSchema,
   getAllUsersSchema,
+  getUserByIdSchema,
 } from '../validations/userValidation.js';
 
 const usersRouter = Router();
@@ -30,5 +32,11 @@ usersRouter.get(
 );
 
 usersRouter.get('/', celebrate(getAllUsersSchema), getAllUsers);
+
+usersRouter.get(
+  '/:userId',
+  celebrate(getUserByIdSchema),
+  getUserById,
+);
 
 export default usersRouter;
