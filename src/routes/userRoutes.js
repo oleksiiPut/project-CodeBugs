@@ -33,4 +33,10 @@ usersRouter.get(
 
 usersRouter.get('/', celebrate(getAllUsersSchema), getAllUsers);
 
+usersRouter.get(
+  '/authors/:authorId',
+  celebrate(getUserByIdSchema),
+  getUserById,
+);
+
 export default usersRouter;
