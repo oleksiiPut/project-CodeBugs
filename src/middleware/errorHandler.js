@@ -3,6 +3,12 @@ import { isHttpError } from 'http-errors';
 export const errorHandler = (err, req, res, next) => {
   console.error('Error Middleware:', err);
 
+if (err.code === 'LIMIT_FILE_SIZE') {
+  return res.status(413).json({
+    message: 'File size must not exceed 1 MB',
+  });
+}
+  
   if (isHttpError(err)) {
     const status = err.statusCode || err.status || 500;
     return res.status(status).json({
