@@ -6,7 +6,7 @@ import { refreshUserSession, requestResetEmail, resetPassword } from './auth/ref
 import { getAllArticles } from './articles/getAllArticles.js';
 import { createArticle } from './articles/createArticle.js';
 import { getArticleById } from './articles/getArticleById.js';
-import { getRecommendedArticles } from './articles/getReccomendedArticles.js';
+import { getRecommendedArticles } from './articles/getRecommendedArticles.js';
 
 import { getAllUsers } from './users/getAllUsers.js';
 import { getCurrentUser } from './users/getCurrentUser.js';
