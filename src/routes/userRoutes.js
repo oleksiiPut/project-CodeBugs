@@ -34,7 +34,7 @@ usersRouter.get(
 usersRouter.get('/', celebrate(getAllUsersSchema), getAllUsers);
 
 usersRouter.get(
-  '/authors/:authorId',
+  '/:userId',
   celebrate(getUserByIdSchema),
   getUserById,
 );
