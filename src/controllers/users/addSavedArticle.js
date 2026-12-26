@@ -24,8 +24,8 @@ export const addSavedArticle = async (req, res) => {
       );
 
       if (modifiedUser) {
-        await ArticleModel.findByIdAndUpdate(
-          articleId,
+        await ArticleModel.findOneAndUpdate(
+          { _id: articleId, ownerId: { $ne: userId } },
           { $inc: { rate: 1 } },
           { session },
         );

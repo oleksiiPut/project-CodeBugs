@@ -20,7 +20,7 @@ export const removeSavedArticle = async (req, res) => {
 
       if (modifiedUser) {
         await ArticleModel.findOneAndUpdate(
-          { _id: articleId, rate: { $gt: 0 } },
+          { _id: articleId, ownerId: { $ne: userId }, rate: { $gt: 0 } },
           { $inc: { rate: -1 } },
           { session },
         );
