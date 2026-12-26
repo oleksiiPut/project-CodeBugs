@@ -3,6 +3,8 @@ import { celebrate } from 'celebrate';
 import { authenticate } from '../middleware/authenticate.js';
 import { getCurrentUser } from '../controllers/users/getCurrentUser.js';
 import { getSavedArticles } from '../controllers/users/getSavedArticles.js';
+import { addSavedArticle } from '../controllers/users/addSavedArticle.js';
+import { removeSavedArticle } from '../controllers/users/removeSavedArticle.js';
 import { getCurrentUserArticles } from '../controllers/users/getCurrentUserArticles.js';
 import { getAllUsers } from '../controllers/users/getAllUsers.js';
 import { getUserById } from '../controllers/users/getUserById.js';
@@ -11,6 +13,7 @@ import {
   getCurrentUserArticlesSchema,
   getAllUsersSchema,
   getUserByIdSchema,
+  savedArticleSchema,
 } from '../validations/userValidation.js';
 
 const usersRouter = Router();
@@ -24,6 +27,20 @@ usersRouter.get(
   getSavedArticles,
 );
 
+usersRouter.post(
+  '/me/saved/:articleId',
+  authenticate,
+  celebrate(savedArticleSchema),
+  addSavedArticle,
+);
+
+usersRouter.delete(
+  '/me/saved/:articleId',
+  authenticate,
+  celebrate(savedArticleSchema),
+  removeSavedArticle,
+);
+
 usersRouter.get(
   '/me/articles',
   authenticate,
@@ -33,10 +50,6 @@ usersRouter.get(
 
 usersRouter.get('/', celebrate(getAllUsersSchema), getAllUsers);
 
-usersRouter.get(
-  '/:userId',
-  celebrate(getUserByIdSchema),
-  getUserById,
-);
+usersRouter.get('/:userId', celebrate(getUserByIdSchema), getUserById);
 
 export default usersRouter;

@@ -35,3 +35,9 @@ export const getUserByIdSchema = {
     perPage: Joi.number().integer().min(1).max(50).default(6),
   }),
 };
+
+export const savedArticleSchema = {
+  [Segments.PARAMS]: Joi.object({
+    articleId: Joi.string().custom(objectIdValidator).required(),
+  }),
+};
