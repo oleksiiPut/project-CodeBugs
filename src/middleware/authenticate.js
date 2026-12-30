@@ -7,7 +7,12 @@ export const authenticate = async (req, res, next) => {
   const { sessionId, accessToken } = req.cookies;
 
   //  Перевіряємо наявність кукі
-  if (!sessionId || !accessToken || !isObjectIdOrHexString(sessionId)) {
+  if (
+      typeof sessionId !== 'string' ||
+      !isObjectIdOrHexString(sessionId) ||
+      typeof accessToken !== 'string' ||
+      !accessToken
+      ) {
     throw createHttpError(401, 'Invalid session credentials');
   }
 

@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import authRouter from '../src/routes/authRoutes.js';
+import { authenticate } from '../src/middleware/authenticate.js';
 import { SessionModel } from '../src/models/session.js';
 import { UserModel } from '../src/models/user.js';
 
@@ -82,4 +83,17 @@ test('Прострочена сесія не оновлюється', async t =>
   const res = await post('refresh', `sessionId=${id}; refreshToken=r`);
   assert.equal(res.status, 401);
   assert.equal(res.headers.getSetCookie().length, 3);
+});
+
+test('Некоректний тип accessToken повертає 401 без запиту в БД', async t => {
+  const lookup = t.mock.method(SessionModel, 'findOne', async () => {
+    assert.fail('Не повинно бути запиту в БД');
+  });
+  for (const accessToken of [123, {}, [], '', undefined]) {
+    const req = { cookies: { sessionId: id, accessToken } };
+    await assert.rejects(authenticate(req, {}, () => {
+      assert.fail('Авторизація не повинна пройти');
+    }), { status: 401 });
+  }
+  assert.equal(lookup.mock.callCount(), 0);
 });
