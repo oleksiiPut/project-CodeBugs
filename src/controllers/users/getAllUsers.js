@@ -3,8 +3,13 @@ import { ArticleModel } from '../../models/article.js';
 
 export const getAllUsers = async (req, res, next) => {
   try {
-    const page = Number(req.query.page) || 1;
-    const perPage = Number(req.query.perPage) || 12;
+    const rawPage = Number(req.query.page);
+    const rawPerPage = Number(req.query.perPage);
+    const page = Number.isInteger(rawPage) && rawPage > 0 ? rawPage : 1;
+    const perPage =
+      Number.isInteger(rawPerPage) && rawPerPage > 0
+        ? Math.min(rawPerPage, 50)
+        : 12;
     const skip = (page - 1) * perPage;
 
     const [users, totalUsers] = await Promise.all([
@@ -17,16 +22,19 @@ export const getAllUsers = async (req, res, next) => {
       UserModel.countDocuments(),
     ]);
 
-    const counts = await ArticleModel.aggregate([
-      { $match: { ownerId: { $in: users.map(user => user._id) } } },
-      { $group: { _id: '$ownerId', count: { $sum: 1 } } },
-    ]);
+    const authorIds = users.map((user) => user._id);
+    const counts = authorIds.length
+      ? await ArticleModel.aggregate([
+          { $match: { ownerId: { $in: authorIds } } },
+          { $group: { _id: '$ownerId', count: { $sum: 1 } } },
+        ])
+      : [];
 
     const countsByAuthor = new Map(
-      counts.map(item => [String(item._id), item.count]),
+      counts.map((item) => [String(item._id), item.count]),
     );
 
-    const authors = users.map(user => ({
+    const authors = users.map((user) => ({
       _id: user._id,
       name: user.name,
       avatarUrl: user.avatarUrl ?? '',
