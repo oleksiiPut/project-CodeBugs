@@ -13,11 +13,19 @@ export const registerUser = async (req, res) => {
 
   const hashedPassword = await bcrypt.hash(password, 10);
 
-  const user = await UserModel.create({
-    name,
-    email,
-    password: hashedPassword,
-  });
+  let user;
+  try {
+    user = await UserModel.create({
+      name,
+      email,
+      password: hashedPassword,
+    });
+  } catch (error) {
+    if (error.code === 11000) {
+      throw createHttpError(409, 'Email in use');
+    }
+    throw error;
+  }
 
   const session = await createSession(user._id);
   setSessionCookies(res, session);
