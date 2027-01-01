@@ -41,3 +41,10 @@ export const savedArticleSchema = {
     articleId: Joi.string().custom(objectIdValidator).required(),
   }),
 };
+
+// Порожній avatarUrl означає «видалити аватар». Своє посилання передати не можна.
+export const updateCurrentUserSchema = {
+  [Segments.BODY]: Joi.object({
+    avatarUrl: Joi.string().valid(''),
+  }),
+};
