@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { celebrate } from 'celebrate';
 import { authenticate } from '../middleware/authenticate.js';
 import { getCurrentUser } from '../controllers/users/getCurrentUser.js';
+import { updateCurrentUser } from '../controllers/users/updateCurrentUser.js';
 import { getSavedArticles } from '../controllers/users/getSavedArticles.js';
 import { addSavedArticle } from '../controllers/users/addSavedArticle.js';
 import { removeSavedArticle } from '../controllers/users/removeSavedArticle.js';
@@ -14,11 +15,21 @@ import {
   getAllUsersSchema,
   getUserByIdSchema,
   savedArticleSchema,
+  updateCurrentUserSchema,
 } from '../validations/userValidation.js';
+import { upload } from '../middleware/multer.js';
 
 const usersRouter = Router();
 
 usersRouter.get('/me', authenticate, getCurrentUser);
+
+usersRouter.patch(
+  '/me',
+  authenticate,
+  upload.single('avatar'),
+  celebrate(updateCurrentUserSchema),
+  updateCurrentUser,
+);
 
 usersRouter.get(
   '/me/saved',
